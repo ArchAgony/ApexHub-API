@@ -13,6 +13,11 @@ class CarsController extends Controller
     public function index()
     {
         //
+        $data = Cars::latest()->get();
+        return response()->json([
+            'status' => 'success',
+            'data' => $data
+        ], 200);
     }
 
     /**
@@ -21,6 +26,7 @@ class CarsController extends Controller
     public function create()
     {
         //
+        
     }
 
     /**
@@ -29,8 +35,27 @@ class CarsController extends Controller
     public function store(Request $request)
     {
         //
+        try {            
+            $validated = $request->validate([
+                'model_name' => 'required|unique:cars,model_name',
+                'chassis_code' => 'required|unique:cars,chassis_code',
+                'engine_status' => 'required',
+            ]);
+    
+            $data = Cars::create($validated);
+    
+            return response()->json([
+                'status' => 'success',
+                'data' => $data
+            ], 200);
+        } catch (\Exception $th) {
+            return response()->json([
+                'status' => 'error',
+                'data' => $th->getMessage()
+            ], 400);
+        }
     }
-
+ 
     /**
      * Display the specified resource.
      */
@@ -50,16 +75,48 @@ class CarsController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Cars $cars)
+    public function update(Request $request, Cars $car)
     {
         //
+        try {
+            $validated = $request->validate([
+                'model_name' => 'required|unique:cars,model_name,' . $car->id,
+                'chassis_code' => 'required|unique:cars,chassis_code,'. $car->id,
+                'engine_status' => 'required',
+            ]);
+
+            $car->update($validated);
+
+            return response()->json([
+                'status' => 'success',
+                'data' => $car
+            ], 200);
+        } catch (\Exception $th) {
+            return response()->json([
+                'status' => 'error',
+                'data' => $th->getMessage()
+            ]);
+        }
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Cars $cars)
+    public function destroy(Cars $car)
     {
         //
+        try {
+            $car->delete();
+
+            return response()->json([
+                'status' => 'success',
+                'data' => 'Car deleted successfully!'
+            ], 200);
+        } catch (\Exception $th) {
+            return response()->json([
+                'status' => 'error',
+                'data' => $th->getMessage()
+            ]);
+        }
     }
 }
