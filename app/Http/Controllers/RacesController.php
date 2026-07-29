@@ -58,9 +58,13 @@ class RacesController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Races $races)
+    public function show(Races $race)
     {
         //
+        return response()->json([
+                'message' => 'success',
+                'data' => $race
+            ], 200);
     }
 
     /**

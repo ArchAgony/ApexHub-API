@@ -26,7 +26,7 @@ class CarsController extends Controller
     public function create()
     {
         //
-        
+
     }
 
     /**
@@ -35,15 +35,15 @@ class CarsController extends Controller
     public function store(Request $request)
     {
         //
-        try {            
+        try {
             $validated = $request->validate([
                 'model_name' => 'required|unique:cars,model_name',
                 'chassis_code' => 'required|unique:cars,chassis_code',
                 'engine_status' => 'required',
             ]);
-    
+
             $data = Cars::create($validated);
-    
+
             return response()->json([
                 'status' => 'success',
                 'data' => $data
@@ -55,13 +55,17 @@ class CarsController extends Controller
             ], 400);
         }
     }
- 
+
     /**
      * Display the specified resource.
      */
-    public function show(Cars $cars)
+    public function show(Cars $car)
     {
         //
+        return response()->json([
+            'status' => 'success',
+            'data' => $car
+        ], 200);
     }
 
     /**
@@ -81,7 +85,7 @@ class CarsController extends Controller
         try {
             $validated = $request->validate([
                 'model_name' => 'required|unique:cars,model_name,' . $car->id,
-                'chassis_code' => 'required|unique:cars,chassis_code,'. $car->id,
+                'chassis_code' => 'required|unique:cars,chassis_code,' . $car->id,
                 'engine_status' => 'required',
             ]);
 

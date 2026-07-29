@@ -86,9 +86,13 @@ class ResultsController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Results $results)
+    public function show(Results $result)
     {
         //
+        return response()->json([
+            'message' => 'success',
+            'data' => $result
+        ], 200);
     }
 
     /**
@@ -136,7 +140,7 @@ class ResultsController extends Controller
             $position = $validated['finish_position'];
 
             $points = $pointMapping[$position] ?? 0;
-            
+
             $result->race_id = $request->race_id;
             $result->driver_name = $request->driver_name;
             $result->finish_position = $position;

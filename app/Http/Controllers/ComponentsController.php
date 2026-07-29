@@ -59,9 +59,13 @@ class ComponentsController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Components $components)
+    public function show(Components $component)
     {
         //
+        return response()->json([
+            'message' => 'success',
+            'data' => $component
+        ], 200);
     }
 
     /**
