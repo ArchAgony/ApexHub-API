@@ -62,6 +62,7 @@ class ComponentsController extends Controller
     public function show(Components $component)
     {
         //
+        $component->load('cars');
         return response()->json([
             'message' => 'success',
             'data' => $component

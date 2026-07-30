@@ -17,14 +17,14 @@ use Illuminate\Http\Request;
 Route::post('/register', [RegisteredUserController::class, 'store']);
 Route::post('/login', [AuthenticatedSessionController::class, 'store']);
 
-Route::middleware('auth:sanctum')->group(function () {    
+Route::middleware('auth:sanctum')->group(function () {
     Route::get('/user', function (Request $request) {
         return $request->user();
     });
 
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->middleware('auth:sanctum');
-    });
-    Route::apiResource('cars', CarsController::class);
-    Route::apiResource('races', RacesController::class);
-    Route::apiResource('components', ComponentsController::class);
-    Route::apiResource('results', ResultsController::class);
+});
+Route::apiResource('cars', CarsController::class);
+Route::apiResource('races', RacesController::class);
+Route::apiResource('components', ComponentsController::class);
+Route::apiResource('results', ResultsController::class);

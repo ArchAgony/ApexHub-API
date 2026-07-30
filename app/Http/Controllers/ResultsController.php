@@ -89,6 +89,7 @@ class ResultsController extends Controller
     public function show(Results $result)
     {
         //
+        $result->load('races');
         return response()->json([
             'message' => 'success',
             'data' => $result
